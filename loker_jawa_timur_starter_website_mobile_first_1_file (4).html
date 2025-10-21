@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Loker Jawa Timur | Cepat & Mobile‑First</title>
+  <meta name="description" content="Portal lowongan kerja Jawa Timur. Cari pekerjaan berdasarkan kota/kabupaten, kategori, dan kata kunci. Ringan, cepat, dan nyaman di HP." />
+  <meta property="og:title" content="Loker Jawa Timur" />
+  <meta property="og:description" content="Lowongan kerja di Surabaya, Malang, Sidoarjo, Gresik, dan seluruh Jawa Timur." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230ea5e9'/%3E%3Ctext x='50' y='60' text-anchor='middle' font-size='44' fill='white' font-family='Arial, Helvetica, sans-serif'%3EL%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root{
+      --bg:#0b1220; --card:#0f172a; --muted:#94a3b8; --text:#e2e8f0; --brand:#0ea5e9; --accent:#22c55e;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji"}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:980px;margin:auto;padding:16px}
+    header{position:sticky;top:0;z-index:10;background:linear-gradient(180deg,rgba(11,18,32,.95),rgba(11,18,32,.75) 70%,transparent);backdrop-filter:blur(6px)}
+    .brand{display:flex;align-items:center;gap:10px}
+    .brand .logo{width:36px;height:36px;border-radius:9999px;background:var(--brand);display:grid;place-items:center;font-weight:800}
+    .brand h1{font-size:1.25rem;margin:0}
+    .subtitle{margin:6px 0 0;color:var(--muted);font-size:.9rem}
+    .tools{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0 8px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media(min-width:720px){.tools{grid-template-columns:1.4fr .8fr .8fr}.row{grid-template-columns:1fr 1fr 1fr}}
+    input,select,button{width:100%;padding:12px 12px;border-radius:12px;border:1px solid #1f2937;background:#0b1328;color:var(--text);outline:none}
+    input::placeholder{color:#728197}
+    .btn{background:var(--brand);border:none;font-weight:700}
+    .btn.outline{background:transparent;border:1px solid var(--brand)}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+    .chip{padding:8px 10px;border-radius:9999px;border:1px solid #243045;color:#9fb1c9;font-size:.85rem}
+    .list{display:grid;gap:12px;margin-top:12px}
+    .card{background:var(--card);border:1px solid #1f2937;border-radius:16px;padding:14px;display:grid;gap:10px}
+    .card .meta{display:flex;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:.9rem}
+    .title{font-weight:800;font-size:1.05rem}
+    .company{color:#cbd5e1}
+    .footer{display:flex;gap:10px;flex-wrap:wrap}
+    .apply{background:var(--accent)}
+    .empty{padding:20px;text-align:center;color:var(--muted)}
+    .badge{font-size:.75rem; padding:6px 8px; border-radius:9999px; background:#0b1a2a; border:1px solid #1f2a40; color:#9cc3ff}
+    .count{color:#9cc3ff; font-weight:700}
+    .note{color:#8aa0bd; font-size:.9rem}
+  .popup{position:fixed;left:16px;right:16px;bottom:16px;background:var(--card);border:1px solid #1f2937;border-radius:16px;padding:14px;z-index:1000;box-shadow:0 10px 30px rgba(0,0,0,.35);display:grid;gap:8px}
+    .popup[hidden]{display:none}
+    .popup .row{display:flex;align-items:center;gap:10px}
+    .popup .close{position:absolute;top:8px;right:8px;background:transparent;border:1px solid #2a3a52;color:#9fb1c9;border-radius:10px;padding:6px 8px}
+    </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="brand">
+        <div class="logo">L</div>
+        <div>
+          <h1>Loker Jawa Timur</h1>
+          <p class="subtitle">Cari kerja di Surabaya, Malang, Sidoarjo, Gresik, dan seluruh Jatim. Ringan & cepat dibuka di HP.</p>
+        </div>
+      </div>
+      <div class="tools">
+        <input id="q" type="search" placeholder="Cari jabatan / perusahaan (mis. 'barista', 'admin', 'driver')" />
+        <select id="city"></select>
+        <select id="category"></select>
+      </div>
+      <div class="chips" id="quickChips"></div>
+      <p class="note">Menampilkan <span class="count" id="count">0</span> lowongan • <span id="lastUpdated">-</span></p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="list" id="list"></section>
+    <div class="empty" id="empty" hidden>Tidak ada hasil. Coba hapus filter atau ganti kata kunci.</div>
+  </main>
+
+  <footer class="container" style="opacity:.9; margin:32px auto 40px">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <strong>Pasang Loker Gratis</strong>
+        <div class="badge">Beta</div>
+      </div>
+      <p class="note">Kirim detail lowongan via WhatsApp: judul, kota, perusahaan, gaji (opsional), tipe kerja, deskripsi singkat, tautan daftar/WA HR.</p>
+      <div class="footer">
+        <a class="btn outline" id="waSubmit" target="_blank" rel="noopener">Kirim ke Admin</a>
+        <a class="btn" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'})">Kembali ke atas</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ====== DATA LOWONGAN (contoh). Ganti/extend sesuai kebutuhan. ======
+    // Catatan format: id, title, company, city, category, type, salary, postedAt (YYYY-MM-DD), applyUrl, contactWa(optional), desc
+    const JOBS = [
+      {id:1, title:"Barista", company:"Kopi Senja", city:"Surabaya", category:"F&B", type:"Full-time", salary:"UMK+Tunjangan", postedAt:"2025-10-18", applyUrl:"https://wa.me/6281234567890?text=Saya%20tertarik%20Barista%20Kopi%20Senja", contactWa:"6281234567890", desc:"Pengalaman 6 bulan. Shift. Komunikatif. Penempatan Surabaya Tengah."},
+      {id:2, title:"Admin Toko Online", company:"Toko Nusantara", city:"Malang", category:"Administrasi", type:"Full-time", salary:"3-3.8 jt", postedAt:"2025-10-19", applyUrl:"mailto:hr@tokonusantara.id?subject=Lamaran%20Admin%20Toko%20Online", desc:"Familiar marketplace (Shopee/Tokped), Excel dasar, teliti."},
+      {id:3, title:"Driver Delivery", company:"Sidoarjo Express", city:"Sidoarjo", category:"Logistik", type:"Kontrak", salary:"UMK", postedAt:"2025-10-20", applyUrl:"https://wa.me/6282233344455?text=Lamaran%20Driver%20Delivery", contactWa:"6282233344455", desc:"SIM A/C aktif, hafal area Sidoarjo, jam kerja fleksibel."},
+      {id:4, title:"Teknisi IT Helpdesk", company:"GigaNet", city:"Gresik", category:"IT", type:"Full-time", salary:"4-5.5 jt", postedAt:"2025-10-15", applyUrl:"https://example.com/apply/it-helpdesk", desc:"Troubleshooting jaringan & PC, shift pagi/siang, fresh grad welcome."},
+      {id:5, title:"Operator Produksi", company:"PT Maju Bersama", city:"Pasuruan", category:"Manufaktur", type:"Shift", salary:"UMK + Lembur", postedAt:"2025-10-10", applyUrl:"https://wa.me/6285233344466?text=Operator%20Produksi%20PT%20Maju%20Bersama", contactWa:"6285233344466", desc:"Min SMA/K, disiplin, bersedia shift, penempatan Kawasan Industri Rembang."}
+    ];
+
+    // ====== KONFIGURASI CEPAT ======
+    const CITIES = ["Semua Kota","Surabaya","Malang","Batu","Sidoarjo","Gresik","Mojokerto","Jombang","Lamongan","Tuban","Bojonegoro","Pasuruan","Probolinggo","Lumajang","Bondowoso","Situbondo","Jember","Banyuwangi","Madiun","Magetan","Ngawi","Ponorogo","Pacitan","Kediri","Blitar","Trenggalek","Tulungagung","Nganjuk","Sampang","Pamekasan","Sumenep","Bangkalan"]; 
+    const CATEGORIES = ["Semua Kategori","Administrasi","F&B","IT","Logistik","Manufaktur","Sales/Marketing","Keuangan","Kesehatan","Pendidikan","Lainnya"];
+    const QUICK = ["Barista","Admin","Driver","Sales","Operator","IT"];
+
+    // ====== UTIL ======
+    const $ = (q)=>document.querySelector(q);
+    const el = (t,cls)=>{const e=document.createElement(t); if(cls) e.className=cls; return e};
+    function timeAgo(iso){
+      const d=new Date(iso+"T00:00:00");
+      const diff=Date.now()-d.getTime();
+      const days=Math.floor(diff/86400000);
+      if(days<=0) return "hari ini";
+      if(days===1) return "kemarin";
+      if(days<7) return days+" hari lalu";
+      const weeks=Math.floor(days/7);
+      if(weeks<5) return weeks+" minggu lalu";
+      const months=Math.floor(days/30);
+      return months+" bln lalu";
+    }
+
+    // ====== INIT FILTER ======
+    function initFilters(){
+      const city=$('#city'); const cat=$('#category');
+      city.innerHTML = CITIES.map(c=>`<option value="${c}">${c}</option>`).join('');
+      cat.innerHTML = CATEGORIES.map(c=>`<option value="${c}">${c}</option>`).join('');
+      const chips=$('#quickChips');
+      QUICK.forEach(q=>{const c=el('button','chip'); c.textContent=q; c.onclick=()=>{ $('#q').value=q; render(); }; chips.appendChild(c);});
+      $('#waSubmit').href = `https://wa.me/6281234567890?text=${encodeURIComponent('Halo Admin Loker Jatim. Saya ingin pasang lowongan: \n- Jabatan: \n- Perusahaan: \n- Kota: \n- Kategori: \n- Tipe: (Full-time/Kontrak/Shift) \n- Gaji (opsional): \n- Deskripsi singkat: \n- Link daftar/WA HR: ')}`;
+      $('#q').addEventListener('input', render);
+      city.addEventListener('change', render);
+      cat.addEventListener('change', render);
+      $('#lastUpdated').textContent = new Date().toLocaleDateString('id-ID', { day:'2-digit', month:'long', year:'numeric'});
+    }
+
+    // ====== RENDER LIST ======
+    function render(){
+      const q = $('#q').value.toLowerCase().trim();
+      const city = $('#city').value;
+      const cat = $('#category').value;
+      const container = $('#list');
+      container.innerHTML='';
+      let data = JOBS.slice().sort((a,b)=> (b.postedAt > a.postedAt ? 1 : -1));
+      if(q){ data = data.filter(j => [j.title,j.company,j.city,j.category].join(' ').toLowerCase().includes(q)); }
+      if(city && city!=="Semua Kota"){ data = data.filter(j => j.city===city); }
+      if(cat && cat!=="Semua Kategori"){ data = data.filter(j => j.category===cat); }
+
+      $('#count').textContent = data.length;
+      $('#empty').hidden = data.length !== 0;
+
+      data.forEach(job=>{
+        const card=el('article','card');
+        const title=el('div','title'); title.textContent=job.title;
+        const company=el('div','company'); company.textContent=job.company;
+        const meta=el('div','meta'); meta.innerHTML = `
+          <span>📍 ${job.city}</span>
+          <span>•</span>
+          <span>🗂️ ${job.category}</span>
+          <span>•</span>
+          <span>⏱️ ${job.type}</span>
+          ${job.salary ? `<span>•</span><span>💰 ${job.salary}</span>`:''}
+          <span style="margin-left:auto" class="badge">Diposting: ${timeAgo(job.postedAt)}</span>
+        `;
+        const desc=el('div'); desc.textContent=job.desc || '';
+        const footer=el('div','footer');
+        const apply=el('a','btn apply'); apply.href=job.applyUrl; apply.target='_blank'; apply.rel='noopener'; apply.textContent='Lamar Sekarang';
+        const share=el('button','btn outline'); share.textContent='Bagikan';
+        share.onclick = ()=>{
+          const url = location.href.split('#')[0] + `#job-${job.id}`;
+          const text = `${job.title} – ${job.company} (${job.city})`;
+          if(navigator.share){ navigator.share({title:text,text:`${text}\n`,url}); }
+          else { navigator.clipboard.writeText(url); alert('Tautan disalin'); }
+        };
+        footer.append(apply,share);
+        card.id = `job-${job.id}`;
+        card.append(title,company,meta,desc,footer);
+        container.append(card);
+      });
+    }
+
+    // ====== RUN ======
+    initFilters();
+    render();
+
+    // ====== POPUP CONTROL (fix: bisa di-hide & tidak ikut scroll setelah ditutup) ======
+    (function(){
+      const key = 'promoClosedV1';
+      const pop = document.getElementById('promo');
+      const btnX = document.getElementById('promoClose');
+      const btnHide = document.getElementById('promoHide');
+
+      function hide(){ pop.hidden = true; localStorage.setItem(key,'1'); }
+      function show(){ if(!localStorage.getItem(key)) { pop.hidden = false; } }
+
+      btnX?.addEventListener('click', hide);
+      btnHide?.addEventListener('click', hide);
+
+      // Tampilkan setelah 1.2 detik supaya tidak mengganggu load awal
+      setTimeout(show, 1200);
+
+      // Extra guard saat scroll: jika sudah ditutup, pastikan tetap tersembunyi
+      window.addEventListener('scroll', ()=>{ if(localStorage.getItem(key)) pop.hidden = true; }, { passive:true });
+    })();
+  </script>
+
+  <!--
+  ===================== PANDUAN EDIT CEPAT =====================
+  1) Ganti data JOBS di atas dengan lowongan kamu.
+     - postedAt format YYYY-MM-DD agar urut dan timeAgo bekerja.
+     - applyUrl bisa link WA (https://wa.me/62xxxxxxxxxx?text=...), email (mailto:...), atau URL formulir.
+     - contactWa opsional, hanya untuk keperluan internal.
+
+  2) Ganti nomor admin di tombol "Kirim ke Admin" (lihat initFilters -> waSubmit).
+
+  3) Ganti daftar kota/kategori di CITIES & CATEGORIES jika perlu.
+
+  4) Ubah tampilan warna di :root pada <style>.
+
+  5) Hosting cepat:
+     - GitHub Pages: buat repo publik, unggah file ini sebagai index.html, aktifkan Pages (branch main / root). Link akan jadi https://username.github.io/repo.
+     - Netlify: seret-lepas (drag-drop) file ini ke app.netlify.com/drop untuk dapat URL instan.
+     - Vercel: buat project statis, impor dari GitHub, deploy.
+
+  6) Uji di Android: buka link di Chrome HP -> Menu -> Tambahkan ke Layar Utama.
+
+  7) SEO dasar sudah ada (title + meta). Tambahkan kata kunci di <meta name="description"> sesuai fokusmu.
+
+  8) Keamanan/kejujuran: tulis catatan sumber lowongan & tanggal posting. Hati-hati penipuan.
+  =============================================================
+  -->
+  <div id="promo" class="popup" role="dialog" aria-live="polite" aria-label="Info cepat" hidden>
+    <button id="promoClose" class="close" aria-label="Tutup pop up">✕</button>
+    <div class="row">
+      <div class="badge">Tips</div>
+      <strong>Tambahkan ke Layar Utama</strong>
+    </div>
+    <p class="note">Akses cepat seperti aplikasi. Tutup untuk menyembunyikan; tidak akan muncul lagi.</p>
+    <div class="footer">
+      <button id="promoHide" class="btn outline">Jangan tampilkan lagi</button>
+      <a class="btn" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'})">Ke atas</a>
+    </div>
+  </div>
+</body>
+</html>
